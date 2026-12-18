@@ -1,9 +1,9 @@
 import {motion,useScroll,useTransform,useReducedMotion} from 'framer-motion';
 import {content as c} from '../content';
-export default function Hero(){
+export default function Hero({ revealed }: { revealed: boolean }){
 const {scrollY}=useScroll();const r=useReducedMotion();
 const img=useTransform(scrollY,[0,700],[0,r?0:32]);
-return(<header className="hero">
+return(<motion.header className="hero" initial={revealed?false:{opacity:0}} animate={{opacity:revealed?1:0}} transition={{duration:0}}>
 <motion.img src="/hero.webp" alt="A royal lakeside wedding mandap with pink drapes and floral garlands at golden hour" width={1344} height={756} style={{y:img}} className="hero-image"/>
 <div aria-hidden className="hero-shade"/>
 {!r&&<div aria-hidden className="absolute inset-0 z-[1] overflow-hidden pointer-events-none">
@@ -22,4 +22,4 @@ return(<header className="hero">
 <p className="hero-meta">{c.dateText} | {c.venue}</p>
 <p className="hero-note">{c.formal}</p>
 <p className="hero-note">{c.hashtag}</p>
-</div></header>)}
+</div></motion.header>)}

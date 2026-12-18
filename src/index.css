@@ -703,52 +703,195 @@ a {
   position: fixed;
   z-index: 50;
   inset: 0;
-  display: grid;
-  place-items: center;
   overflow: hidden;
-  background: linear-gradient(rgb(220 235 242 / 58%), rgb(251 248 243 / 78%)), url("/hero.webp") center 42% / cover;
+  perspective: 1800px;
+  perspective-origin: center;
+  background: url("/hero.webp") center 42% / cover;
 }
 
-.splash-panel {
-  width: min(calc(100% - 2rem), 32rem);
-  padding: clamp(2rem, 7vw, 4rem) 1.5rem;
-  border: 1px solid rgb(169 201 219 / 65%);
-  background: rgb(251 248 243 / 96%);
-  color: var(--ink);
-  text-align: center;
-  box-shadow: 0 24px 80px rgb(18 48 74 / 20%);
-}
-
-.splash-mark {
-  position: relative;
-  width: 3.5rem;
-  height: 3.5rem;
-  margin: 1.5rem auto;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--gold);
-  border-radius: 50%;
-  color: var(--accent);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: .95rem;
-}
-
-.splash-mark::before,
-.splash-mark::after {
+.splash-door {
   position: absolute;
-  left: 50%;
-  width: 1px;
-  height: 1.2rem;
-  background: var(--accent);
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgb(251 248 243 / 36%), transparent 58%),
+    linear-gradient(90deg, rgb(18 48 74 / 7%), transparent 15%, transparent 85%, rgb(18 48 74 / 8%)),
+    var(--lavender);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.splash-door-left {
+  left: 0;
+  border-right: 1px solid rgb(18 48 74 / 28%);
+  transform-origin: left center;
+}
+
+.splash-door-right {
+  right: 0;
+  border-left: 1px solid rgb(18 48 74 / 28%);
+  transform-origin: right center;
+}
+
+.splash-door::before {
+  position: absolute;
+  inset: 3vh 8%;
+  border: 1px solid rgb(18 48 74 / 26%);
+  border-radius: 50% 50% 0 0 / 24% 24% 0 0;
   content: "";
 }
 
-.splash-mark::before {
-  bottom: 100%;
+.splash-door::after {
+  position: absolute;
+  right: 8%;
+  bottom: 3vh;
+  left: 8%;
+  height: 1px;
+  background: rgb(18 48 74 / 26%);
+  content: "";
 }
 
-.splash-mark::after {
-  top: 100%;
+.splash-jharokha {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(88%, 25rem);
+  height: 84%;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  opacity: .5;
+  stroke: var(--navy);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 30%, black 47%, black 100%);
+}
+
+.splash-jharokha path,
+.splash-jharokha circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.splash-door-right .splash-jharokha {
+  transform: translate(-50%, -50%) scaleX(-1);
+}
+
+.splash-door-copy {
+  position: absolute;
+  z-index: 4;
+  top: 11%;
+  right: 1rem;
+  left: 1rem;
+  width: min(calc(100% - 2rem), 40rem);
+  margin-inline: auto;
+  color: var(--ink);
+  text-align: center;
+}
+
+.splash-title {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+}
+
+.splash-title span {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.splash-date {
+  margin: .75rem 0 .15rem;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.splash-place {
+  margin: 0;
+  color: var(--muted);
+  font-size: .66rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.splash-prompt {
+  position: absolute;
+  z-index: 4;
+  right: 1rem;
+  bottom: 7%;
+  left: 1rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: .72rem;
+  letter-spacing: .04em;
+  text-align: center;
+}
+
+.splash-ribbon {
+  position: absolute;
+  z-index: 6;
+  top: 60%;
+  left: calc(50% - 2.25rem);
+  width: 4.5rem;
+  height: 4.5rem;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.splash-ribbon:active {
+  cursor: grabbing;
+}
+
+.splash-ribbon::before {
+  position: absolute;
+  bottom: calc(100% - .5rem);
+  left: 50%;
+  width: .3rem;
+  height: 15vh;
+  margin-left: -.15rem;
+  background: linear-gradient(90deg, #B93268, var(--rose), #F06D9A);
+  box-shadow: 0 1px 5px rgb(18 48 74 / 20%);
+  content: "";
+}
+
+.splash-ribbon::after {
+  position: absolute;
+  top: 68%;
+  left: calc(50% - 1rem);
+  width: 2rem;
+  height: 1.5rem;
+  background: var(--rose);
+  clip-path: polygon(0 0, 100% 0, 84% 100%, 50% 72%, 16% 100%);
+  content: "";
+}
+
+.splash-ribbon-knot {
+  position: relative;
+  z-index: 1;
+  width: 3.25rem;
+  height: 3.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ivory);
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow: 0 6px 18px rgb(18 48 74 / 24%);
+  color: var(--ivory);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: .85rem;
+}
+
+.splash-ribbon-knot span {
+  margin-inline: .08em;
+  color: #F7CBD7;
+  font-style: italic;
 }
 
 @media (max-width: 900px) {
@@ -765,6 +908,26 @@ a {
 
   .hero-invite {
     padding: .75rem .85rem;
+  }
+
+  .splash-door-copy {
+    top: 9%;
+  }
+
+  .splash-title {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .splash-ribbon {
+    top: 59%;
+  }
+
+  .splash-ribbon::before {
+    height: 12vh;
+  }
+
+  .splash-prompt {
+    bottom: 6%;
   }
 
   .event-list {
@@ -794,3 +957,30 @@ a {
     transition-duration: .01ms !important;
   }
 }
+
+/* ---- Splash v3: lakeside palace doors + wax seal ---- */
+.splash-backdrop{position:absolute;inset:0;background:url("/hero.webp") center 42% / cover}
+.splash-overlay{background:transparent}
+.splash-door{background:none;border:0;box-shadow:none;will-change:transform}
+.splash-door::before,.splash-door::after{content:none}
+.splash-door-left{border-right:1px solid rgb(233 138 122 / 35%)}
+.scene{position:absolute;top:0;bottom:0;width:100vw;overflow:hidden}
+.splash-door-left .scene{left:0}.splash-door-right .scene{right:0}
+.scene-sky{position:absolute;inset:0;background:linear-gradient(to bottom,color-mix(in srgb,var(--blush-pink) 30%,var(--ivory)),var(--ivory) 42%,color-mix(in srgb,var(--sky-wash) 70%,var(--ivory)) 66%)}
+.scene-city{position:absolute;left:0;bottom:21%;width:100%;height:44%}
+.scene-floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(var(--ivory),color-mix(in srgb,var(--coral) 20%,var(--ivory)))}
+.scene-top{position:absolute;top:0;left:0;width:100%;height:20%}
+.scene-bottom{position:absolute;bottom:0;left:0;width:100%;height:20%}
+.splash-door-copy{top:19%}
+.splash-ganesh{margin:0 0 .4rem;color:var(--accent);font-size:.9rem}
+.splash-title{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;font-size:clamp(2.3rem,10vw,3.6rem)}
+.splash-title span{font-size:.6em}
+.splash-date{margin-top:.5rem;font-size:.9rem}
+.splash-prompt{top:calc(54% + 5.6rem);bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:90vw;padding:.4rem 1rem;border-radius:999px;background:rgb(251 248 243 / 88%);color:var(--ink);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+.splash-tag{position:absolute;z-index:4;bottom:6%;left:50%;transform:translateX(-50%);margin:0;padding:.3rem 1rem;border-radius:999px;background:rgb(251 248 243 / 85%);font-family:"Playfair Display",Georgia,serif;font-size:1.05rem;color:var(--ink);white-space:nowrap}
+.splash-petals{top:54%}
+.splash-seal-wrap{position:absolute;z-index:6;top:54%;left:50%;width:8.5rem;height:8.5rem;margin:-4.25rem 0 0 -4.25rem}
+.splash-seal{width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 8px 10px rgb(18 48 74 / 30%));-webkit-tap-highlight-color:transparent}
+.splash-seal-svg{display:block;width:100%;height:100%}
+.splash-seal-mono{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:30px}
+@media (prefers-reduced-motion:reduce){.splash-door{will-change:auto}}
