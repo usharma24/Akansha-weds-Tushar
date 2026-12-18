@@ -1,0 +1,3 @@
+import {Reveal} from './Reveal';import {content as c} from '../content';
+export default function Family(){return(<section className="page-section"><div className="section-inner"><Reveal className="text-center"><p className="eyebrow">Ashirvaad</p><h2 className="section-title">Family &amp; Blessings</h2><p className="section-intro">A wedding is two families saying yes.</p></Reveal>
+<div className="family-grid">{c.families.map((f,i)=><Reveal key={f.title} delay={i*.08}><figure className="family-card"><figcaption className="font-display">{f.title}</figcaption><blockquote>“{f.quote}”</blockquote><p>{f.by}</p></figure></Reveal>)}</div></div></section>)}
